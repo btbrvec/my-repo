@@ -1,0 +1,26 @@
+name: Build VST3
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Télécharger JUCE
+        run: git clone --depth 1 https://github.com/juce-framework/JUCE
+
+      - name: Configurer
+        run: cmake -B build
+
+      - name: Compiler
+        run: cmake --build build --config Release
+
+      - name: Publier le .vst3
+        uses: actions/upload-artifact@v4
+        with:
+          name: Timeline-Video-VST3
+          path: build/TimelineVideo_artefacts/Release/VST3/
